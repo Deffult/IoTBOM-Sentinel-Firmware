@@ -1,0 +1,28 @@
+IoTBOM Sentinel 0.4.0 validation log
+Date: 2026-12-08  Python: Python 3.12.3
+
+== unit tests
+----------------------------------------------------------------------
+Ran 43 tests in 0.178s
+
+OK
+
+== evaluation (synthetic)
+exit=0
+mutants 915 detected 915 collateral 0
+metamorphic {'reorder_components': (15, 15), 'add_extension_fields': (15, 15), 'uppercase_hash_hex': (15, 15), 'reorder_dependencies': (15, 15), 'rename_refs_consistently': (15, 15), 'add_benign_description': (15, 15)}
+scalability [{'components': 100, 'advisories': 100, 'median_ms': 3.1, 'findings': 5}, {'components': 1000, 'advisories': 100, 'median_ms': 24.5, 'findings': 5}, {'components': 10000, 'advisories': 100, 'median_ms': 270.4, 'findings': 5}]
+
+== demos
+IoTBOM Sentinel 0.4.0 | cyclonedx | fixtures/sample-clean-cyclonedx.json
+Components: 4 | Findings: 0 (ERROR 0, WARNING 0, INFO 0)
+Coverage: version 100.0%, purl 100.0%, license 100.0%, supplier 100.0%, checksum 100.0%
+Artifact verification: 4 verified, 0 mismatched, 0 missing, 0 undeclared (4 files)
+exit=0 (expected 0)
+IoTBOM Sentinel 0.4.0 | cyclonedx | fixtures/sample-clean-cyclonedx.json
+Components: 4 | Findings: 3 (ERROR 1, WARNING 2, INFO 0)
+Coverage: version 100.0%, purl 100.0%, license 100.0%, supplier 100.0%, checksum 100.0%
+Artifact verification: 2 verified, 1 mismatched, 1 missing, 1 undeclared (4 files)
+exit=1 (expected 1)
+
+Note: author-constructed synthetic evaluation; not real-world accuracy. No baseline comparison or real corpus yet.

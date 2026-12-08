@@ -1,9 +1,15 @@
 {
   "advisories": [
     {
-      "id": "LOCAL-EXAMPLE-ONLY",
-      "purl": "pkg:generic/example-component@0.1.0",
-      "version": "0.1.0"
+      "id": "LOCAL-EXAMPLE-1",
+      "purl": "pkg:generic/libsensor@2.4.1",
+      "version": "2.4.1"
+    },
+    {
+      "id": "LOCAL-EXAMPLE-RANGE",
+      "purl": "pkg:generic/device-app",
+      "affected": ">=3.0.0,<3.3.0",
+      "fixed": "3.3.0"
     }
   ]
 }

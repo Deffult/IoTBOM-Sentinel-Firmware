@@ -1,0 +1,165 @@
+{
+  "tool": "IoTBOM Sentinel",
+  "version": "0.4.0",
+  "file": "fixtures/sample-cbom-aibom-cyclonedx.json",
+  "format": "cyclonedx",
+  "component_count": 9,
+  "findings": [
+    {
+      "rule_id": "AI-001",
+      "severity": "WARNING",
+      "title": "ML model has no model card",
+      "message": "ML model component has no modelCard.",
+      "component": "model-x",
+      "evidence": "",
+      "recommendation": "Add a model card (CycloneDX 1.5+)."
+    },
+    {
+      "rule_id": "AI-002",
+      "severity": "WARNING",
+      "title": "ML model has no integrity checksum",
+      "message": "Model weights have no checksum, so substitution cannot be detected.",
+      "component": "model-x",
+      "evidence": "",
+      "recommendation": "Record a SHA-256 or stronger digest of the model artifact."
+    },
+    {
+      "rule_id": "AI-004",
+      "severity": "WARNING",
+      "title": "Dataset provenance unclear",
+      "message": "Dataset has no license, governance data or external reference.",
+      "component": "ds-x",
+      "evidence": "",
+      "recommendation": "Record where the data came from and under which terms."
+    },
+    {
+      "rule_id": "BOM-009",
+      "severity": "WARNING",
+      "title": "Dangling reference",
+      "message": "Cryptographic asset references an identifier absent from the inventory.",
+      "component": "device-cert",
+      "evidence": "signatureAlgorithmRef=alg-missing",
+      "recommendation": "Add the referenced asset or remove the stale reference."
+    },
+    {
+      "rule_id": "CBOM-001",
+      "severity": "WARNING",
+      "title": "Cryptographic asset metadata incomplete",
+      "message": "Component is a cryptographic-asset but cryptoProperties.assetType is missing.",
+      "component": "bare-asset",
+      "evidence": "",
+      "recommendation": "Describe the asset using CycloneDX 1.6 cryptoProperties."
+    },
+    {
+      "rule_id": "CBOM-002",
+      "severity": "WARNING",
+      "title": "Deprecated or weak cryptographic algorithm declared",
+      "message": "Declared algorithm is deprecated or weak for new designs.",
+      "component": "RSA-1024",
+      "evidence": "RSA-1024 1024",
+      "recommendation": "Replace the algorithm or document why it is retained (e.g. legacy interoperability)."
+    },
+    {
+      "rule_id": "CBOM-002",
+      "severity": "WARNING",
+      "title": "Deprecated or weak cryptographic algorithm declared",
+      "message": "Declared algorithm is deprecated or weak for new designs.",
+      "component": "SHA-1",
+      "evidence": "SHA-1",
+      "recommendation": "Replace the algorithm or document why it is retained (e.g. legacy interoperability)."
+    },
+    {
+      "rule_id": "CBOM-005",
+      "severity": "WARNING",
+      "title": "Certificate asset expired at reference date",
+      "message": "Certificate notValidAfter is earlier than the reference date.",
+      "component": "device-cert",
+      "evidence": "notValidAfter=2025-01-01T00:00:00Z as-of=2026-12-01",
+      "recommendation": "Renew or remove the certificate asset."
+    },
+    {
+      "rule_id": "CBOM-006",
+      "severity": "WARNING",
+      "title": "Deprecated protocol version declared",
+      "message": "Deprecated protocol version declared.",
+      "component": "TLS",
+      "evidence": "tls 1.0",
+      "recommendation": "Require TLS 1.2 or newer where interoperability permits."
+    },
+    {
+      "rule_id": "COMP-005",
+      "severity": "WARNING",
+      "title": "License not declared",
+      "message": "License field is missing, unknown, NONE or NOASSERTION.",
+      "component": "ds-x",
+      "evidence": "(missing)",
+      "recommendation": "Populate license evidence or explicitly document unknown status."
+    },
+    {
+      "rule_id": "VEX-001",
+      "severity": "WARNING",
+      "title": "VEX statement references a component not in the BOM",
+      "message": "VEX statement affects a ref that is not in the component inventory.",
+      "component": "LOCAL-VEX-1",
+      "evidence": "no-such-component",
+      "recommendation": "Correct the ref or add the component."
+    },
+    {
+      "rule_id": "VEX-002",
+      "severity": "WARNING",
+      "title": "Not-affected statement without justification",
+      "message": "Statement says not_affected/false_positive but gives no justification or detail.",
+      "component": "LOCAL-VEX-1",
+      "evidence": "not_affected",
+      "recommendation": "Add a justification so consumers can audit the claim."
+    },
+    {
+      "rule_id": "CBOM-003",
+      "severity": "INFO",
+      "title": "Quantum-vulnerable public-key algorithm declared",
+      "message": "Public-key algorithm is vulnerable to a cryptographically relevant quantum computer.",
+      "component": "ECDSA-P256",
+      "evidence": "ECDSA-P256   secp256r1",
+      "recommendation": "Record a post-quantum migration plan; this is a readiness note, not a defect."
+    },
+    {
+      "rule_id": "CBOM-003",
+      "severity": "INFO",
+      "title": "Quantum-vulnerable public-key algorithm declared",
+      "message": "Public-key algorithm is vulnerable to a cryptographically relevant quantum computer.",
+      "component": "RSA-1024",
+      "evidence": "RSA-1024 1024",
+      "recommendation": "Record a post-quantum migration plan; this is a readiness note, not a defect."
+    },
+    {
+      "rule_id": "COMP-013",
+      "severity": "INFO",
+      "title": "Artifact checksum absent",
+      "message": "No checksum metadata is attached to this component record.",
+      "component": "model-x",
+      "evidence": "",
+      "recommendation": "Record a checksum for a concrete distributable artifact when available."
+    }
+  ],
+  "summary": {
+    "total": 15,
+    "ERROR": 0,
+    "WARNING": 12,
+    "INFO": 3,
+    "suppressed": 0
+  },
+  "coverage": {
+    "components": 2,
+    "crypto_assets": 7,
+    "with_version": 2,
+    "with_purl": 2,
+    "with_license": 1,
+    "with_supplier": 2,
+    "with_checksum": 1,
+    "pct_version": 100.0,
+    "pct_purl": 100.0,
+    "pct_license": 50.0,
+    "pct_supplier": 100.0,
+    "pct_checksum": 50.0
+  }
+}

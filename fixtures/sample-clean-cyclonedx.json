@@ -1,30 +1,173 @@
 {
   "bomFormat": "CycloneDX",
-  "specVersion": "1.5",
+  "specVersion": "1.6",
   "serialNumber": "urn:uuid:11111111-2222-3333-4444-555555555555",
   "version": 1,
-  "metadata": {"timestamp": "2026-11-29T00:00:00Z"},
+  "metadata": {
+    "timestamp": "2026-11-29T00:00:00Z",
+    "tools": {
+      "components": [
+        {
+          "type": "application",
+          "name": "iotbom-sentinel-fixture-generator",
+          "version": "0.4.0"
+        }
+      ]
+    }
+  },
   "components": [
     {
-      "type": "library",
-      "bom-ref": "sensor-core",
-      "name": "sensor-core",
-      "version": "2.4.1",
-      "purl": "pkg:generic/sensor-core@2.4.1",
-      "supplier": {"name": "Example Maintainer"},
-      "licenses": [{"license": {"id": "MIT"}}],
-      "hashes": [{"alg": "SHA-256", "content": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"}]
+      "type": "firmware",
+      "bom-ref": "device-app",
+      "name": "device-app",
+      "version": "3.2.0",
+      "purl": "pkg:generic/device-app@3.2.0",
+      "supplier": {
+        "name": "Example IoT Labs"
+      },
+      "licenses": [
+        {
+          "license": {
+            "id": "Apache-2.0"
+          }
+        }
+      ],
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "f4264c7b857eec35a4691fbd78ad27bb622d554f18a197d2504b3ea6cdb195bd"
+        }
+      ],
+      "properties": [
+        {
+          "name": "iotbom:path",
+          "value": "firmware/app.bin"
+        }
+      ]
     },
     {
       "type": "library",
-      "bom-ref": "sensor-protocol",
-      "name": "sensor-protocol",
-      "version": "1.8.0",
-      "purl": "pkg:generic/sensor-protocol@1.8.0",
-      "supplier": {"name": "Example Maintainer"},
-      "licenses": [{"license": {"id": "Apache-2.0"}}],
-      "hashes": [{"alg": "SHA-256", "content": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb"}]
+      "bom-ref": "libsensor",
+      "name": "libsensor",
+      "version": "2.4.1",
+      "purl": "pkg:generic/libsensor@2.4.1",
+      "supplier": {
+        "name": "Example IoT Labs"
+      },
+      "licenses": [
+        {
+          "license": {
+            "id": "Apache-2.0"
+          }
+        }
+      ],
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "1534b498ca73856fb235974fd40d6452380930b456f97bdb9f957885f813f580"
+        }
+      ],
+      "properties": [
+        {
+          "name": "iotbom:path",
+          "value": "lib/libsensor.so"
+        }
+      ]
+    },
+    {
+      "type": "machine-learning-model",
+      "bom-ref": "anomaly-model",
+      "name": "anomaly-model",
+      "version": "1.0.0",
+      "purl": "pkg:generic/anomaly-model@1.0.0",
+      "supplier": {
+        "name": "Example IoT Labs"
+      },
+      "licenses": [
+        {
+          "license": {
+            "id": "Apache-2.0"
+          }
+        }
+      ],
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "9d3a19de2120146ca1630d9cf097f5f60f9a401183db2145865f9e1f03cd3c4e"
+        }
+      ],
+      "properties": [
+        {
+          "name": "iotbom:path",
+          "value": "models/anomaly.tflite"
+        }
+      ],
+      "modelCard": {
+        "modelParameters": {
+          "datasets": [
+            {
+              "type": "dataset",
+              "ref": "sensor-dataset"
+            }
+          ]
+        },
+        "considerations": {
+          "useCases": [
+            "vibration anomaly detection"
+          ],
+          "technicalLimitations": [
+            "trained on one motor type"
+          ]
+        }
+      }
+    },
+    {
+      "type": "data",
+      "bom-ref": "sensor-dataset",
+      "name": "sensor-dataset",
+      "version": "2026.1",
+      "licenses": [
+        {
+          "license": {
+            "id": "CC-BY-4.0"
+          }
+        }
+      ],
+      "supplier": {
+        "name": "Example IoT Labs"
+      },
+      "purl": "pkg:generic/sensor-dataset@2026.1",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "5635977f50bb76b88db091c677f537911a4cd64de359764654f08438cdcdcb2e"
+        }
+      ],
+      "properties": [
+        {
+          "name": "iotbom:path",
+          "value": "data/sensor-dataset.manifest"
+        }
+      ]
     }
   ],
-  "dependencies": [{"ref": "sensor-core", "dependsOn": ["sensor-protocol"]}]
+  "dependencies": [
+    {
+      "ref": "device-app",
+      "dependsOn": [
+        "libsensor",
+        "anomaly-model"
+      ]
+    },
+    {
+      "ref": "anomaly-model",
+      "dependsOn": [
+        "sensor-dataset"
+      ]
+    },
+    {
+      "ref": "libsensor",
+      "dependsOn": []
+    }
+  ]
 }

@@ -1,0 +1,38 @@
+{
+  "tool": "IoTBOM Sentinel",
+  "version": "0.4.0",
+  "file": "fixtures/sample-clean-cyclonedx.json",
+  "format": "cyclonedx",
+  "component_count": 4,
+  "findings": [],
+  "summary": {
+    "total": 0,
+    "ERROR": 0,
+    "WARNING": 0,
+    "INFO": 0,
+    "suppressed": 0
+  },
+  "verification": {
+    "directory": "/home/claude/iotbom_sentinel/fixtures/artifacts",
+    "files_in_directory": 4,
+    "components_with_checksums": 4,
+    "verified": 4,
+    "mismatched": 0,
+    "missing": 0,
+    "undeclared": 0
+  },
+  "coverage": {
+    "components": 4,
+    "crypto_assets": 0,
+    "with_version": 4,
+    "with_purl": 4,
+    "with_license": 4,
+    "with_supplier": 4,
+    "with_checksum": 4,
+    "pct_version": 100.0,
+    "pct_purl": 100.0,
+    "pct_license": 100.0,
+    "pct_supplier": 100.0,
+    "pct_checksum": 100.0
+  }
+}

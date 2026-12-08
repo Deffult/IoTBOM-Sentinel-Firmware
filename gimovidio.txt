@@ -1,0 +1,53 @@
+# IoTBOM Sentinel v0.4.0 — Research Demonstration Script
+
+## 1. Introduction
+
+"Hello everyone.
+
+In this demonstration, I will introduce IoTBOM Sentinel, a research-oriented system designed to support evidence-centered analysis of IoT software and firmware supply chains.
+
+The central problem is that declared Software Bills of Materials do not necessarily provide a complete picture of the components that can be identified from firmware artifacts.
+
+Our work explores how evidence from different layers can be reconciled to improve software supply-chain transparency."
+
+## 2. Architecture
+
+"IoTBOM Sentinel v0.4.0 is organized around a set of complementary responsibilities.
+
+Sentinel provides the BOM-oriented auditing functionality.
+
+TRIDENT represents the cross-layer reconciliation and correlation approach.
+
+BomLens is considered as a firmware-analysis integration component.
+
+The Fusion Report layer is intended to consolidate findings into a unified report.
+
+The important idea is to preserve the relationship between reported components, observed evidence, and the conclusions derived from their comparison."
+
+## 3. Terminal Demonstration
+
+"Now, I will move to the Linux terminal to demonstrate the project structure and its available functionality.
+
+First, I will inspect the project environment and configuration.
+
+Next, I will execute the available automated checks and examine their output.
+
+This demonstration focuses on reproducible software behavior rather than presenting simulated firmware-analysis results as real-world validation."
+
+## 4. Functional Evaluation
+
+"In the packaged evaluation, 49 out of 49 automated checks passed.
+
+Additional reported evaluation activities include 43 unit tests, 915 synthetic mutation cases, and 90 semantics-preserving transformations.
+
+These are distinct evaluation categories and should not be interpreted as a single combined dataset.
+
+The results provide evidence of functional behavior under the tested conditions. They do not establish complete firmware extraction accuracy or universal detection reliability."
+
+## 5. Conclusion
+
+"IoTBOM Sentinel provides an architecture and functional evaluation for evidence-centered reconciliation across IoT software and firmware supply-chain information.
+
+The next important research step is broader validation using real firmware samples, independently established ground truth, and reproducible end-to-end experiments.
+
+Thank you for watching."

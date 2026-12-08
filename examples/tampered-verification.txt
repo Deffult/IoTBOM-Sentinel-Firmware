@@ -1,0 +1,16 @@
+IoTBOM Sentinel 0.4.0 | cyclonedx | fixtures/sample-clean-cyclonedx.json
+Components: 4 | Findings: 3 (ERROR 1, WARNING 2, INFO 0)
+Coverage: version 100.0%, purl 100.0%, license 100.0%, supplier 100.0%, checksum 100.0%
+Artifact verification: 2 verified, 1 mismatched, 1 missing, 1 undeclared (4 files)
+[ERROR] VER-001 Declared checksum does not match artifact on disk - libsensor
+  Declared checksum differs from the digest of the file on disk.
+  Evidence: lib/libsensor.so SHA256 declared=1534b498ca73856f... actual=94cea3d5fea564c9...
+  Recommendation: Rebuild the BOM from the shipped artifact or investigate possible tampering.
+[WARNING] VER-002 Declared artifact not found on disk - anomaly-model
+  The artifact path declared by the BOM does not exist in the verification directory.
+  Evidence: models/anomaly.tflite
+  Recommendation: Provide the artifact or correct the BOM path.
+[WARNING] VER-003 Artifact on disk is not described by the BOM - firmware/backdoor.bin
+  A file in the verification directory is not described by any BOM component.
+  Evidence: sha256=4dcd171e4c07b931...
+  Recommendation: Add the artifact to the BOM or exclude it from the artifact directory.

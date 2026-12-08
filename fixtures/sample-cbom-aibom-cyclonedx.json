@@ -1,0 +1,143 @@
+{
+  "bomFormat": "CycloneDX",
+  "specVersion": "1.6",
+  "serialNumber": "urn:uuid:22222222-3333-4444-5555-666666666666",
+  "version": 1,
+  "metadata": {
+    "timestamp": "2026-11-29T00:00:00Z",
+    "authors": [
+      {
+        "name": "Example IoT Labs"
+      }
+    ]
+  },
+  "components": [
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "alg-rsa1024",
+      "name": "RSA-1024",
+      "cryptoProperties": {
+        "assetType": "algorithm",
+        "algorithmProperties": {
+          "primitive": "signature",
+          "parameterSetIdentifier": "1024",
+          "classicalSecurityLevel": 80,
+          "nistQuantumSecurityLevel": 0
+        }
+      }
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "alg-sha1",
+      "name": "SHA-1",
+      "cryptoProperties": {
+        "assetType": "algorithm",
+        "algorithmProperties": {
+          "primitive": "hash",
+          "classicalSecurityLevel": 63
+        }
+      }
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "alg-aes",
+      "name": "AES-256-GCM",
+      "cryptoProperties": {
+        "assetType": "algorithm",
+        "algorithmProperties": {
+          "primitive": "ae",
+          "classicalSecurityLevel": 256,
+          "nistQuantumSecurityLevel": 1
+        }
+      }
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "alg-ecdsa",
+      "name": "ECDSA-P256",
+      "cryptoProperties": {
+        "assetType": "algorithm",
+        "algorithmProperties": {
+          "primitive": "signature",
+          "curve": "secp256r1",
+          "classicalSecurityLevel": 128
+        }
+      }
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "proto-tls10",
+      "name": "TLS",
+      "cryptoProperties": {
+        "assetType": "protocol",
+        "protocolProperties": {
+          "type": "tls",
+          "version": "1.0"
+        }
+      }
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "cert-old",
+      "name": "device-cert",
+      "cryptoProperties": {
+        "assetType": "certificate",
+        "certificateProperties": {
+          "notValidAfter": "2025-01-01T00:00:00Z",
+          "signatureAlgorithmRef": "alg-missing"
+        }
+      }
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "alg-bare",
+      "name": "bare-asset"
+    },
+    {
+      "type": "machine-learning-model",
+      "bom-ref": "model-x",
+      "name": "model-x",
+      "version": "0.1",
+      "purl": "pkg:generic/model-x@0.1",
+      "supplier": {
+        "name": "x"
+      },
+      "licenses": [
+        {
+          "license": {
+            "id": "MIT"
+          }
+        }
+      ]
+    },
+    {
+      "type": "data",
+      "bom-ref": "ds-x",
+      "name": "ds-x",
+      "version": "1",
+      "purl": "pkg:generic/ds-x@1",
+      "supplier": {
+        "name": "x"
+      },
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "f9c7af7ebcbf098b9f5f37361d1b168bb2e5b98d930ceef0f055377a8c94db61"
+        }
+      ]
+    }
+  ],
+  "vulnerabilities": [
+    {
+      "id": "LOCAL-VEX-1",
+      "affects": [
+        {
+          "ref": "no-such-component"
+        }
+      ],
+      "analysis": {
+        "state": "not_affected"
+      }
+    }
+  ]
+}

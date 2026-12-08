@@ -1,16 +1,29 @@
-.PHONY: test scan-demo scan-risky sarif synthetic
+.PHONY: test eval demo demo-tampered cbom sarif lint-rules paper clean
+PY ?= python3
 
-test:
-	python3 -m unittest discover -s tests -v
+test:            ## unit + robustness tests
+	$(PY) -m unittest discover -s tests -v
 
-scan-demo:
-	python3 src/iotbom_sentinel.py fixtures/sample-clean-cyclonedx.json
+eval:            ## synthetic mutation / metamorphic / scalability evaluation
+	$(PY) benchmark/run_evaluation.py
 
-scan-risky:
-	python3 src/iotbom_sentinel.py fixtures/sample-risky-cyclonedx.json
+demo:            ## verified artifacts: expect 0 findings
+	$(PY) src/iotbom_sentinel.py fixtures/sample-clean-cyclonedx.json --verify-dir fixtures/artifacts --profile ntia
+
+demo-tampered:   ## tampered artifacts: expect VER-001/002/003 (exit code 1)
+	-$(PY) src/iotbom_sentinel.py fixtures/sample-clean-cyclonedx.json --verify-dir fixtures/artifacts-tampered
+
+cbom:            ## CBOM + AI-BOM + VEX findings
+	-$(PY) src/iotbom_sentinel.py fixtures/sample-cbom-aibom-cyclonedx.json --as-of 2026-12-01
 
 sarif:
-	python3 src/iotbom_sentinel.py fixtures/sample-cyclonedx.json --format sarif --output demo.sarif
+	-$(PY) src/iotbom_sentinel.py fixtures/sample-cbom-aibom-cyclonedx.json --format sarif --output demo.sarif
 
-synthetic:
-	python3 benchmark/run_synthetic_evaluation.py
+lint-rules:
+	$(PY) src/iotbom_sentinel.py --list-rules
+
+paper:           ## rebuild ACM-style PDF from template + latest evaluation numbers
+	$(PY) paper/build_paper.py
+
+fixtures:
+	$(PY) tools/make_fixtures.py

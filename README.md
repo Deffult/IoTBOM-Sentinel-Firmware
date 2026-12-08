@@ -1,3 +1,73 @@
+# IoTBOM Sentinel Firmware Edition 0.4.0
+
+**IoTBOM Sentinel is the verification core; BomLens performs firmware unpacking/component discovery; the TRIDENT reconciliation layer compares the supplier-declared BOM with the firmware-observed BOM.**
+
+This is an orchestration integration. It does not copy or reimplement BomLens. BomLens must be installed separately and requires Docker Engine 20.10+ plus its firmware image. The firmware image contains the unpacking and binary identification toolchain. See https://sktelecom.github.io/bomlens/guides/firmware/.
+
+## Capabilities
+
+- All IoTBOM Sentinel 0.4.0 checks retained: CycloneDX/SPDX selected-field checks, artifact checksum verification, CBOM, AI-BOM, VEX, local advisories, NTIA profile, JSON/SARIF outputs.
+- BomLens firmware scan: delegates unpacking and firmware component identification to BomLens.
+- TRIDENT-style evidence reconciliation: PURL/CPE/name-version identity matching; declared-but-not-observed, observed-but-not-declared, version and SHA-256 discrepancies.
+- Unified JSON + Markdown report with firmware/BOM SHA-256, component counts, source reports, command provenance and explicit limitations.
+
+## Requirements
+
+- Python 3.9+
+- Docker Engine 20.10+ running
+- BomLens CLI archive/repository and its firmware image available
+- No Python runtime dependencies for the Sentinel engine/integration
+
+## Run
+
+```bash
+python3 -m pip install .
+sentinel-firmware \
+  --firmware ./router-firmware.bin \
+  --bomlens-script /opt/bomlens/scripts/scan-sbom.sh \
+  --declared-bom ./supplier-bom.cdx.json \
+  --project Router --version 1.2.0 \
+  --output ./assessment
+```
+
+If BomLens has already generated its CycloneDX file:
+
+```bash
+sentinel-firmware --firmware ./router-firmware.bin \
+  --observed-bom ./Router_1.2.0/Router_1.2.0_bom.json \
+  --declared-bom ./supplier-bom.cdx.json --output ./assessment
+```
+
+Outputs: `sentinel-firmware-report.json`, `sentinel-firmware-report.md`, and the individual Sentinel JSON reports.
+
+Run tests:
+
+```bash
+python3 -m unittest discover -s tests -v
+python3 -m unittest discover -s src -p 'test_*.py' -v
+```
+
+## Important interpretation limits
+
+- BomLens must complete the firmware scan; this wrapper does not claim to unpack firmware itself.
+- A component missing from BomLens output is not proven absent. Encryption, unsupported formats, static linking and incomplete extraction can affect discovery.
+- Matching a declared checksum proves equality to that digest, not trustworthiness of the supplier declaration.
+- Name/version matching can be ambiguous; PURL and CPE are preferred.
+- Sentinel does selected-field BOM checks, not full CycloneDX/SPDX schema validation.
+- Risk priority score is deterministic triage only, not probability, exploitability, certification, or compliance attestation.
+
+## Upstream projects
+
+- BomLens (Apache-2.0): https://github.com/sktelekom/bomlens
+- CycloneDX: https://cyclonedx.org/specification/overview/
+- SPDX: https://spdx.dev/specifications/
+
+BomLens is invoked as a separately installed tool. Its upstream source and license remain unchanged; consult its repository for its current license and notices.
+
+---
+
+## Core IoTBOM Sentinel Documentation
+
 # IoTBOM Sentinel
 
 ### Evidence-Driven SBOM & CBOM Quality Analysis for Embedded and IoT Supply Chains

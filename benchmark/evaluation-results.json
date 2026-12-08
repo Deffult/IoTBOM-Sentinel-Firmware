@@ -1,0 +1,438 @@
+{
+  "tool_version": "0.4.0",
+  "evaluation_type": "synthetic mutation analysis + metamorphic invariance + scalability; NOT a real-world benchmark",
+  "environment": {
+    "python": "3.13.5",
+    "platform": "Linux-7.1.13+parrot7-amd64-x86_64-with-glibc2.41"
+  },
+  "clean_seed_reports": {
+    "seed1": {
+      "components": 6,
+      "findings_default": 0,
+      "findings_with_artifact_verification": 0
+    },
+    "seed2": {
+      "components": 12,
+      "findings_default": 0,
+      "findings_with_artifact_verification": 0
+    },
+    "seed3": {
+      "components": 24,
+      "findings_default": 0,
+      "findings_with_artifact_verification": 0
+    }
+  },
+  "mutation": {
+    "total_mutants": 915,
+    "detected": 915,
+    "operators": {
+      "aibom_dataset_no_provenance": {
+        "mutants": 3,
+        "detected": 3,
+        "collateral_mutants": 0
+      },
+      "aibom_model_without_card": {
+        "mutants": 3,
+        "detected": 3,
+        "collateral_mutants": 0
+      },
+      "aibom_model_without_hash": {
+        "mutants": 3,
+        "detected": 3,
+        "collateral_mutants": 0
+      },
+      "cbom_expired_certificate": {
+        "mutants": 3,
+        "detected": 3,
+        "collateral_mutants": 0
+      },
+      "cbom_missing_assettype": {
+        "mutants": 3,
+        "detected": 3,
+        "collateral_mutants": 0
+      },
+      "cbom_quantum_vulnerable": {
+        "mutants": 3,
+        "detected": 3,
+        "collateral_mutants": 0
+      },
+      "cbom_tls10": {
+        "mutants": 3,
+        "detected": 3,
+        "collateral_mutants": 0
+      },
+      "cbom_weak_algorithm": {
+        "mutants": 3,
+        "detected": 3,
+        "collateral_mutants": 0
+      },
+      "corrupt_purl": {
+        "mutants": 42,
+        "detected": 42,
+        "collateral_mutants": 0
+      },
+      "crypto_keyword_component": {
+        "mutants": 3,
+        "detected": 3,
+        "collateral_mutants": 0
+      },
+      "dangling_dependency": {
+        "mutants": 3,
+        "detected": 3,
+        "collateral_mutants": 0
+      },
+      "drop_author": {
+        "mutants": 3,
+        "detected": 3,
+        "collateral_mutants": 0
+      },
+      "drop_hashes": {
+        "mutants": 42,
+        "detected": 42,
+        "collateral_mutants": 0
+      },
+      "drop_license": {
+        "mutants": 42,
+        "detected": 42,
+        "collateral_mutants": 0
+      },
+      "drop_name": {
+        "mutants": 42,
+        "detected": 42,
+        "collateral_mutants": 0
+      },
+      "drop_purl": {
+        "mutants": 42,
+        "detected": 42,
+        "collateral_mutants": 0
+      },
+      "drop_serial": {
+        "mutants": 3,
+        "detected": 3,
+        "collateral_mutants": 0
+      },
+      "drop_supplier": {
+        "mutants": 42,
+        "detected": 42,
+        "collateral_mutants": 0
+      },
+      "drop_timestamp": {
+        "mutants": 3,
+        "detected": 3,
+        "collateral_mutants": 0
+      },
+      "drop_version": {
+        "mutants": 42,
+        "detected": 42,
+        "collateral_mutants": 0
+      },
+      "duplicate_component": {
+        "mutants": 42,
+        "detected": 42,
+        "collateral_mutants": 0
+      },
+      "duplicate_ref": {
+        "mutants": 36,
+        "detected": 36,
+        "collateral_mutants": 0
+      },
+      "freetext_license": {
+        "mutants": 42,
+        "detected": 42,
+        "collateral_mutants": 0
+      },
+      "md5_hash": {
+        "mutants": 42,
+        "detected": 42,
+        "collateral_mutants": 0
+      },
+      "moving_tag_version": {
+        "mutants": 42,
+        "detected": 42,
+        "collateral_mutants": 0
+      },
+      "noassertion_license": {
+        "mutants": 42,
+        "detected": 42,
+        "collateral_mutants": 0
+      },
+      "orphan_component": {
+        "mutants": 36,
+        "detected": 36,
+        "collateral_mutants": 0
+      },
+      "placeholder_hash": {
+        "mutants": 42,
+        "detected": 42,
+        "collateral_mutants": 0
+      },
+      "truncate_hash": {
+        "mutants": 42,
+        "detected": 42,
+        "collateral_mutants": 0
+      },
+      "verify_missing_artifact": {
+        "mutants": 42,
+        "detected": 42,
+        "collateral_mutants": 0
+      },
+      "verify_path_escape": {
+        "mutants": 42,
+        "detected": 42,
+        "collateral_mutants": 0
+      },
+      "verify_tampered_artifact": {
+        "mutants": 42,
+        "detected": 42,
+        "collateral_mutants": 0
+      },
+      "verify_undeclared_artifact": {
+        "mutants": 42,
+        "detected": 42,
+        "collateral_mutants": 0
+      },
+      "vex_dangling_ref": {
+        "mutants": 3,
+        "detected": 3,
+        "collateral_mutants": 0
+      },
+      "vex_unjustified_not_affected": {
+        "mutants": 3,
+        "detected": 3,
+        "collateral_mutants": 0
+      },
+      "weak_crypto_keyword_component": {
+        "mutants": 42,
+        "detected": 42,
+        "collateral_mutants": 0
+      }
+    },
+    "per_rule": {
+      "AI-001": {
+        "TP": 3,
+        "FN": 0
+      },
+      "AI-002": {
+        "TP": 3,
+        "FN": 0
+      },
+      "AI-004": {
+        "TP": 3,
+        "FN": 0
+      },
+      "BOM-003": {
+        "TP": 3,
+        "FN": 0
+      },
+      "BOM-007": {
+        "TP": 3,
+        "FN": 0
+      },
+      "BOM-009": {
+        "TP": 3,
+        "FN": 0
+      },
+      "BOM-010": {
+        "TP": 78,
+        "FN": 0
+      },
+      "BOM-011": {
+        "TP": 3,
+        "FN": 0
+      },
+      "BOM-012": {
+        "TP": 36,
+        "FN": 0
+      },
+      "CBOM-001": {
+        "TP": 3,
+        "FN": 0
+      },
+      "CBOM-002": {
+        "TP": 3,
+        "FN": 0
+      },
+      "CBOM-003": {
+        "TP": 3,
+        "FN": 0
+      },
+      "CBOM-005": {
+        "TP": 3,
+        "FN": 0
+      },
+      "CBOM-006": {
+        "TP": 3,
+        "FN": 0
+      },
+      "COMP-001": {
+        "TP": 42,
+        "FN": 0
+      },
+      "COMP-002": {
+        "TP": 84,
+        "FN": 0
+      },
+      "COMP-003": {
+        "TP": 42,
+        "FN": 0
+      },
+      "COMP-004": {
+        "TP": 42,
+        "FN": 0
+      },
+      "COMP-005": {
+        "TP": 84,
+        "FN": 0
+      },
+      "COMP-006": {
+        "TP": 42,
+        "FN": 0
+      },
+      "COMP-007": {
+        "TP": 42,
+        "FN": 0
+      },
+      "COMP-008": {
+        "TP": 42,
+        "FN": 0
+      },
+      "COMP-009": {
+        "TP": 42,
+        "FN": 0
+      },
+      "COMP-011": {
+        "TP": 42,
+        "FN": 0
+      },
+      "COMP-012": {
+        "TP": 42,
+        "FN": 0
+      },
+      "COMP-013": {
+        "TP": 42,
+        "FN": 0
+      },
+      "COMP-014": {
+        "TP": 42,
+        "FN": 0
+      },
+      "CRYPTO-001": {
+        "TP": 45,
+        "FN": 0
+      },
+      "CRYPTO-002": {
+        "TP": 42,
+        "FN": 0
+      },
+      "VER-001": {
+        "TP": 42,
+        "FN": 0
+      },
+      "VER-002": {
+        "TP": 42,
+        "FN": 0
+      },
+      "VER-003": {
+        "TP": 42,
+        "FN": 0
+      },
+      "VER-005": {
+        "TP": 42,
+        "FN": 0
+      },
+      "VEX-001": {
+        "TP": 3,
+        "FN": 0
+      },
+      "VEX-002": {
+        "TP": 3,
+        "FN": 0
+      }
+    },
+    "collateral_examples": []
+  },
+  "metamorphic": {
+    "reorder_components": {
+      "cases": 15,
+      "invariant": 15
+    },
+    "add_extension_fields": {
+      "cases": 15,
+      "invariant": 15
+    },
+    "uppercase_hash_hex": {
+      "cases": 15,
+      "invariant": 15
+    },
+    "reorder_dependencies": {
+      "cases": 15,
+      "invariant": 15
+    },
+    "rename_refs_consistently": {
+      "cases": 15,
+      "invariant": 15
+    },
+    "add_benign_description": {
+      "cases": 15,
+      "invariant": 15
+    }
+  },
+  "scalability": [
+    {
+      "components": 100,
+      "advisories": 100,
+      "median_ms": 3.1,
+      "findings": 5
+    },
+    {
+      "components": 1000,
+      "advisories": 100,
+      "median_ms": 24.2,
+      "findings": 5
+    },
+    {
+      "components": 10000,
+      "advisories": 100,
+      "median_ms": 251.3,
+      "findings": 5
+    }
+  ],
+  "rules_in_catalog": 48,
+  "rules_exercised_by_mutation": [
+    "AI-001",
+    "AI-002",
+    "AI-004",
+    "BOM-003",
+    "BOM-007",
+    "BOM-009",
+    "BOM-010",
+    "BOM-011",
+    "BOM-012",
+    "CBOM-001",
+    "CBOM-002",
+    "CBOM-003",
+    "CBOM-005",
+    "CBOM-006",
+    "COMP-001",
+    "COMP-002",
+    "COMP-003",
+    "COMP-004",
+    "COMP-005",
+    "COMP-006",
+    "COMP-007",
+    "COMP-008",
+    "COMP-009",
+    "COMP-011",
+    "COMP-012",
+    "COMP-013",
+    "COMP-014",
+    "CRYPTO-001",
+    "CRYPTO-002",
+    "VER-001",
+    "VER-002",
+    "VER-003",
+    "VER-005",
+    "VEX-001",
+    "VEX-002"
+  ]
+}

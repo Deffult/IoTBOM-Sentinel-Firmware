@@ -1,1 +1,56 @@
-{"spdxVersion":"SPDX-2.3","dataLicense":"CC0-1.0","SPDXID":"SPDXRef-DOCUMENT","name":"sample-iot-firmware","documentNamespace":"https://example.invalid/spdx/sample","packages":[{"name":"sensor-lib","SPDXID":"SPDXRef-Package-sensor","versionInfo":"1.0.0","licenseConcluded":"MIT","externalRefs":[{"referenceCategory":"PACKAGE-MANAGER","referenceType":"purl","referenceLocator":"pkg:generic/sensor-lib@1.0.0"}]},{"name":"crypto-old","SPDXID":"SPDXRef-Package-old","versionInfo":"2.0","licenseConcluded":"NOASSERTION","externalRefs":[]}]}
+{
+  "spdxVersion": "SPDX-2.3",
+  "dataLicense": "CC0-1.0",
+  "SPDXID": "SPDXRef-DOCUMENT",
+  "name": "sample-iot-firmware",
+  "documentNamespace": "https://example.invalid/spdx/sample",
+  "creationInfo": {
+    "created": "2026-11-29T00:00:00Z",
+    "creators": [
+      "Tool: fixture-generator-0.4.0"
+    ]
+  },
+  "packages": [
+    {
+      "name": "sensor-lib",
+      "SPDXID": "SPDXRef-Package-sensor",
+      "versionInfo": "1.0.0",
+      "supplier": "Organization: Example IoT Labs",
+      "licenseConcluded": "MIT",
+      "checksums": [
+        {
+          "algorithm": "SHA256",
+          "checksumValue": "1534b498ca73856fb235974fd40d6452380930b456f97bdb9f957885f813f580"
+        }
+      ],
+      "packageFileName": "lib/libsensor.so",
+      "externalRefs": [
+        {
+          "referenceCategory": "PACKAGE-MANAGER",
+          "referenceType": "purl",
+          "referenceLocator": "pkg:generic/sensor-lib@1.0.0"
+        }
+      ]
+    },
+    {
+      "name": "crypto-old",
+      "SPDXID": "SPDXRef-Package-old",
+      "versionInfo": "2.0",
+      "licenseConcluded": "NOASSERTION",
+      "supplier": "NOASSERTION",
+      "externalRefs": []
+    }
+  ],
+  "relationships": [
+    {
+      "spdxElementId": "SPDXRef-DOCUMENT",
+      "relatedSpdxElement": "SPDXRef-Package-sensor",
+      "relationshipType": "DESCRIBES"
+    },
+    {
+      "spdxElementId": "SPDXRef-Package-sensor",
+      "relatedSpdxElement": "SPDXRef-Package-old",
+      "relationshipType": "DEPENDS_ON"
+    }
+  ]
+}

@@ -1,6 +1,9 @@
 cff-version: 1.2.0
-message: "If you use IoTBOM Sentinel, cite the versioned release after creating its Zenodo DOI. Author information must be completed before publication."
-title: "IoTBOM Sentinel: Offline, Evidence-Oriented Verification of IoT Software and Cryptographic Bill of Materials"
-version: 0.2.0
-date-released: 2026-11-29
+message: "If you use IoTBOM Sentinel, please cite the versioned release. Complete author information before publication."
+title: "IoTBOM Sentinel: Offline Verification of SBOM, CBOM and AI-BOM Claims for IoT Firmware"
+version: 0.4.0
+date-released: 2026-12-08
 license: MIT
+authors:
+  - family-names: "To Be Completed"
+    given-names: "Author"

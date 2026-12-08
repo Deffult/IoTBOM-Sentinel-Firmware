@@ -1,0 +1,66 @@
+{
+  "tool": "IoTBOM Sentinel",
+  "version": "0.4.0",
+  "file": "fixtures/sample-clean-cyclonedx.json",
+  "format": "cyclonedx",
+  "component_count": 4,
+  "findings": [
+    {
+      "rule_id": "VER-001",
+      "severity": "ERROR",
+      "title": "Declared checksum does not match artifact on disk",
+      "message": "Declared checksum differs from the digest of the file on disk.",
+      "component": "libsensor",
+      "evidence": "lib/libsensor.so SHA256 declared=1534b498ca73856f... actual=94cea3d5fea564c9...",
+      "recommendation": "Rebuild the BOM from the shipped artifact or investigate possible tampering."
+    },
+    {
+      "rule_id": "VER-002",
+      "severity": "WARNING",
+      "title": "Declared artifact not found on disk",
+      "message": "The artifact path declared by the BOM does not exist in the verification directory.",
+      "component": "anomaly-model",
+      "evidence": "models/anomaly.tflite",
+      "recommendation": "Provide the artifact or correct the BOM path."
+    },
+    {
+      "rule_id": "VER-003",
+      "severity": "WARNING",
+      "title": "Artifact on disk is not described by the BOM",
+      "message": "A file in the verification directory is not described by any BOM component.",
+      "component": "firmware/backdoor.bin",
+      "evidence": "sha256=4dcd171e4c07b931...",
+      "recommendation": "Add the artifact to the BOM or exclude it from the artifact directory."
+    }
+  ],
+  "summary": {
+    "total": 3,
+    "ERROR": 1,
+    "WARNING": 2,
+    "INFO": 0,
+    "suppressed": 0
+  },
+  "verification": {
+    "directory": "/home/claude/iotbom_sentinel/fixtures/artifacts-tampered",
+    "files_in_directory": 4,
+    "components_with_checksums": 3,
+    "verified": 2,
+    "mismatched": 1,
+    "missing": 1,
+    "undeclared": 1
+  },
+  "coverage": {
+    "components": 4,
+    "crypto_assets": 0,
+    "with_version": 4,
+    "with_purl": 4,
+    "with_license": 4,
+    "with_supplier": 4,
+    "with_checksum": 4,
+    "pct_version": 100.0,
+    "pct_purl": 100.0,
+    "pct_license": 100.0,
+    "pct_supplier": 100.0,
+    "pct_checksum": 100.0
+  }
+}

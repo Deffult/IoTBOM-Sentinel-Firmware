@@ -1,0 +1,48 @@
+{
+  "tool": "IoTBOM Sentinel",
+  "version": "0.4.0",
+  "file": "fixtures/sample-clean-cyclonedx.json",
+  "format": "cyclonedx",
+  "component_count": 4,
+  "findings": [
+    {
+      "rule_id": "VULN-001",
+      "severity": "WARNING",
+      "title": "Local advisory match",
+      "message": "Component matches an advisory from the local advisory file. No online verification was performed.",
+      "component": "device-app",
+      "evidence": "LOCAL-EXAMPLE-RANGE | 3.2.0 | range >=3.0.0,<3.3.0",
+      "recommendation": "Verify advisory applicability and source before treating as confirmed."
+    },
+    {
+      "rule_id": "VULN-001",
+      "severity": "WARNING",
+      "title": "Local advisory match",
+      "message": "Component matches an advisory from the local advisory file. No online verification was performed.",
+      "component": "libsensor",
+      "evidence": "LOCAL-EXAMPLE-1 | 2.4.1 | exact version",
+      "recommendation": "Verify advisory applicability and source before treating as confirmed."
+    }
+  ],
+  "summary": {
+    "total": 2,
+    "ERROR": 0,
+    "WARNING": 2,
+    "INFO": 0,
+    "suppressed": 0
+  },
+  "coverage": {
+    "components": 4,
+    "crypto_assets": 0,
+    "with_version": 4,
+    "with_purl": 4,
+    "with_license": 4,
+    "with_supplier": 4,
+    "with_checksum": 4,
+    "pct_version": 100.0,
+    "pct_purl": 100.0,
+    "pct_license": 100.0,
+    "pct_supplier": 100.0,
+    "pct_checksum": 100.0
+  }
+}

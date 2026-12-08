@@ -1,0 +1,189 @@
+{
+  "$schema": "https://json.schemastore.org/sarif-2.1.0.json",
+  "version": "2.1.0",
+  "runs": [
+    {
+      "tool": {
+        "driver": {
+          "name": "IoTBOM Sentinel",
+          "version": "0.4.0",
+          "rules": [
+            {
+              "id": "VER-001",
+              "name": "Declared checksum does not match artifact on disk",
+              "shortDescription": {
+                "text": "Declared checksum does not match artifact on disk"
+              },
+              "fullDescription": {
+                "text": "Declared checksum differs from the digest of the file on disk."
+              },
+              "help": {
+                "text": "Rebuild the BOM from the shipped artifact or investigate possible tampering."
+              },
+              "defaultConfiguration": {
+                "level": "error"
+              },
+              "properties": {
+                "category": "verification"
+              }
+            },
+            {
+              "id": "VER-002",
+              "name": "Declared artifact not found on disk",
+              "shortDescription": {
+                "text": "Declared artifact not found on disk"
+              },
+              "fullDescription": {
+                "text": "The artifact path declared by the BOM does not exist in the verification directory."
+              },
+              "help": {
+                "text": "Provide the artifact or correct the BOM path."
+              },
+              "defaultConfiguration": {
+                "level": "warning"
+              },
+              "properties": {
+                "category": "verification"
+              }
+            },
+            {
+              "id": "VER-003",
+              "name": "Artifact on disk is not described by the BOM",
+              "shortDescription": {
+                "text": "Artifact on disk is not described by the BOM"
+              },
+              "fullDescription": {
+                "text": "A file in the verification directory is not described by any BOM component."
+              },
+              "help": {
+                "text": "Add the artifact to the BOM or exclude it from the artifact directory."
+              },
+              "defaultConfiguration": {
+                "level": "warning"
+              },
+              "properties": {
+                "category": "verification"
+              }
+            }
+          ]
+        }
+      },
+      "results": [
+        {
+          "ruleId": "VER-001",
+          "level": "error",
+          "message": {
+            "text": "Declared checksum differs from the digest of the file on disk."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "fixtures/sample-clean-cyclonedx.json"
+                }
+              },
+              "logicalLocations": [
+                {
+                  "name": "libsensor",
+                  "kind": "component"
+                }
+              ]
+            }
+          ],
+          "partialFingerprints": {
+            "iotbomFinding/v1": "5a3120ee687922289ffc7c8b6340f554"
+          },
+          "properties": {
+            "severity": "ERROR",
+            "component": "libsensor",
+            "evidence": "lib/libsensor.so SHA256 declared=1534b498ca73856f... actual=94cea3d5fea564c9...",
+            "recommendation": "Rebuild the BOM from the shipped artifact or investigate possible tampering."
+          }
+        },
+        {
+          "ruleId": "VER-002",
+          "level": "warning",
+          "message": {
+            "text": "The artifact path declared by the BOM does not exist in the verification directory."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "fixtures/sample-clean-cyclonedx.json"
+                }
+              },
+              "logicalLocations": [
+                {
+                  "name": "anomaly-model",
+                  "kind": "component"
+                }
+              ]
+            }
+          ],
+          "partialFingerprints": {
+            "iotbomFinding/v1": "b45e520cbaba64c37652940451a0eb02"
+          },
+          "properties": {
+            "severity": "WARNING",
+            "component": "anomaly-model",
+            "evidence": "models/anomaly.tflite",
+            "recommendation": "Provide the artifact or correct the BOM path."
+          }
+        },
+        {
+          "ruleId": "VER-003",
+          "level": "warning",
+          "message": {
+            "text": "A file in the verification directory is not described by any BOM component."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "fixtures/sample-clean-cyclonedx.json"
+                }
+              },
+              "logicalLocations": [
+                {
+                  "name": "firmware/backdoor.bin",
+                  "kind": "component"
+                }
+              ]
+            }
+          ],
+          "partialFingerprints": {
+            "iotbomFinding/v1": "9583edbfc664937427b1cc99e41b8dc6"
+          },
+          "properties": {
+            "severity": "WARNING",
+            "component": "firmware/backdoor.bin",
+            "evidence": "sha256=4dcd171e4c07b931...",
+            "recommendation": "Add the artifact to the BOM or exclude it from the artifact directory."
+          }
+        }
+      ],
+      "invocations": [
+        {
+          "executionSuccessful": true
+        }
+      ],
+      "properties": {
+        "inputs": [
+          {
+            "file": "fixtures/sample-clean-cyclonedx.json",
+            "format": "cyclonedx",
+            "componentCount": 4,
+            "summary": {
+              "total": 3,
+              "ERROR": 1,
+              "WARNING": 2,
+              "INFO": 0,
+              "suppressed": 0
+            }
+          }
+        ]
+      }
+    }
+  ]
+}

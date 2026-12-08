@@ -1,6 +1,6 @@
 {
   "tool": "IoTBOM Sentinel",
-  "version": "0.2.0",
+  "version": "0.4.0",
   "file": "fixtures/sample-spdx.json",
   "format": "spdx",
   "component_count": 2,
@@ -9,19 +9,28 @@
       "rule_id": "COMP-005",
       "severity": "WARNING",
       "title": "License not declared",
-      "message": "License field is missing, unknown, or NOASSERTION.",
+      "message": "License field is missing, unknown, NONE or NOASSERTION.",
       "component": "crypto-old",
       "evidence": "NOASSERTION",
       "recommendation": "Populate license evidence or explicitly document unknown status."
     },
     {
-      "rule_id": "BOM-007",
-      "severity": "INFO",
-      "title": "Creation information missing",
-      "message": "SPDX creationInfo supports traceability.",
+      "rule_id": "PROF-001",
+      "severity": "WARNING",
+      "title": "NTIA minimum element incomplete",
+      "message": "NTIA minimum element 'supplier' incomplete for 1 of 2 components.",
       "component": "",
-      "evidence": "",
-      "recommendation": ""
+      "evidence": "supplier",
+      "recommendation": "Complete the element for every component."
+    },
+    {
+      "rule_id": "PROF-001",
+      "severity": "WARNING",
+      "title": "NTIA minimum element incomplete",
+      "message": "NTIA minimum element 'unique identifier' incomplete for 1 of 2 components.",
+      "component": "",
+      "evidence": "unique identifier",
+      "recommendation": "Complete the element for every component."
     },
     {
       "rule_id": "COMP-004",
@@ -36,17 +45,8 @@
       "rule_id": "COMP-006",
       "severity": "INFO",
       "title": "Supplier absent",
-      "message": "Supplier metadata can support provenance review.",
+      "message": "Supplier metadata supports provenance review.",
       "component": "crypto-old",
-      "evidence": "",
-      "recommendation": "Record supplier/author if known."
-    },
-    {
-      "rule_id": "COMP-006",
-      "severity": "INFO",
-      "title": "Supplier absent",
-      "message": "Supplier metadata can support provenance review.",
-      "component": "sensor-lib",
       "evidence": "",
       "recommendation": "Record supplier/author if known."
     },
@@ -57,16 +57,7 @@
       "message": "No checksum metadata is attached to this component record.",
       "component": "crypto-old",
       "evidence": "",
-      "recommendation": "Consider recording a checksum for a concrete distributable artifact when available."
-    },
-    {
-      "rule_id": "COMP-013",
-      "severity": "INFO",
-      "title": "Artifact checksum absent",
-      "message": "No checksum metadata is attached to this component record.",
-      "component": "sensor-lib",
-      "evidence": "",
-      "recommendation": "Consider recording a checksum for a concrete distributable artifact when available."
+      "recommendation": "Record a checksum for a concrete distributable artifact when available."
     },
     {
       "rule_id": "CRYPTO-001",
@@ -74,14 +65,29 @@
       "title": "Crypto-related component indicator",
       "message": "Metadata suggests cryptographic functionality; inspect algorithm and configuration.",
       "component": "crypto-old",
-      "evidence": "crypto-old 2.0    ",
-      "recommendation": "Treat as inventory clue, not proof of algorithm use."
+      "evidence": "crypto-old 2.0   ",
+      "recommendation": "Treat as an inventory clue, not proof of algorithm use."
     }
   ],
   "summary": {
-    "total": 8,
+    "total": 7,
     "ERROR": 0,
-    "WARNING": 1,
-    "INFO": 7
+    "WARNING": 3,
+    "INFO": 4,
+    "suppressed": 0
+  },
+  "coverage": {
+    "components": 2,
+    "crypto_assets": 0,
+    "with_version": 2,
+    "with_purl": 1,
+    "with_license": 1,
+    "with_supplier": 1,
+    "with_checksum": 1,
+    "pct_version": 100.0,
+    "pct_purl": 50.0,
+    "pct_license": 50.0,
+    "pct_supplier": 50.0,
+    "pct_checksum": 50.0
   }
 }
