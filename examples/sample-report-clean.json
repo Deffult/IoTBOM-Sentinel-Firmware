@@ -1,0 +1,14 @@
+{
+  "tool": "IoTBOM Sentinel",
+  "version": "0.2.0",
+  "file": "fixtures/sample-clean-cyclonedx.json",
+  "format": "cyclonedx",
+  "component_count": 2,
+  "findings": [],
+  "summary": {
+    "total": 0,
+    "ERROR": 0,
+    "WARNING": 0,
+    "INFO": 0
+  }
+}

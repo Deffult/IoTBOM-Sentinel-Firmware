@@ -1,0 +1,87 @@
+{
+  "tool": "IoTBOM Sentinel",
+  "version": "0.2.0",
+  "file": "fixtures/sample-spdx.json",
+  "format": "spdx",
+  "component_count": 2,
+  "findings": [
+    {
+      "rule_id": "COMP-005",
+      "severity": "WARNING",
+      "title": "License not declared",
+      "message": "License field is missing, unknown, or NOASSERTION.",
+      "component": "crypto-old",
+      "evidence": "NOASSERTION",
+      "recommendation": "Populate license evidence or explicitly document unknown status."
+    },
+    {
+      "rule_id": "BOM-007",
+      "severity": "INFO",
+      "title": "Creation information missing",
+      "message": "SPDX creationInfo supports traceability.",
+      "component": "",
+      "evidence": "",
+      "recommendation": ""
+    },
+    {
+      "rule_id": "COMP-004",
+      "severity": "INFO",
+      "title": "Package URL absent",
+      "message": "A purl helps uniquely identify the component.",
+      "component": "crypto-old",
+      "evidence": "",
+      "recommendation": "Add a valid purl when available."
+    },
+    {
+      "rule_id": "COMP-006",
+      "severity": "INFO",
+      "title": "Supplier absent",
+      "message": "Supplier metadata can support provenance review.",
+      "component": "crypto-old",
+      "evidence": "",
+      "recommendation": "Record supplier/author if known."
+    },
+    {
+      "rule_id": "COMP-006",
+      "severity": "INFO",
+      "title": "Supplier absent",
+      "message": "Supplier metadata can support provenance review.",
+      "component": "sensor-lib",
+      "evidence": "",
+      "recommendation": "Record supplier/author if known."
+    },
+    {
+      "rule_id": "COMP-013",
+      "severity": "INFO",
+      "title": "Artifact checksum absent",
+      "message": "No checksum metadata is attached to this component record.",
+      "component": "crypto-old",
+      "evidence": "",
+      "recommendation": "Consider recording a checksum for a concrete distributable artifact when available."
+    },
+    {
+      "rule_id": "COMP-013",
+      "severity": "INFO",
+      "title": "Artifact checksum absent",
+      "message": "No checksum metadata is attached to this component record.",
+      "component": "sensor-lib",
+      "evidence": "",
+      "recommendation": "Consider recording a checksum for a concrete distributable artifact when available."
+    },
+    {
+      "rule_id": "CRYPTO-001",
+      "severity": "INFO",
+      "title": "Crypto-related component indicator",
+      "message": "Metadata suggests cryptographic functionality; inspect algorithm and configuration.",
+      "component": "crypto-old",
+      "evidence": "crypto-old 2.0    ",
+      "recommendation": "Treat as inventory clue, not proof of algorithm use."
+    }
+  ],
+  "summary": {
+    "total": 8,
+    "ERROR": 0,
+    "WARNING": 1,
+    "INFO": 7
+  }
+}

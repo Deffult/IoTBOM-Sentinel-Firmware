@@ -1,0 +1,9 @@
+{
+  "advisories": [
+    {
+      "id": "LOCAL-EXAMPLE-ONLY",
+      "purl": "pkg:generic/example-component@0.1.0",
+      "version": "0.1.0"
+    }
+  ]
+}

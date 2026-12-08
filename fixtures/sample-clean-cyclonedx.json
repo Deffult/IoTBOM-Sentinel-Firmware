@@ -1,0 +1,30 @@
+{
+  "bomFormat": "CycloneDX",
+  "specVersion": "1.5",
+  "serialNumber": "urn:uuid:11111111-2222-3333-4444-555555555555",
+  "version": 1,
+  "metadata": {"timestamp": "2026-11-29T00:00:00Z"},
+  "components": [
+    {
+      "type": "library",
+      "bom-ref": "sensor-core",
+      "name": "sensor-core",
+      "version": "2.4.1",
+      "purl": "pkg:generic/sensor-core@2.4.1",
+      "supplier": {"name": "Example Maintainer"},
+      "licenses": [{"license": {"id": "MIT"}}],
+      "hashes": [{"alg": "SHA-256", "content": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"}]
+    },
+    {
+      "type": "library",
+      "bom-ref": "sensor-protocol",
+      "name": "sensor-protocol",
+      "version": "1.8.0",
+      "purl": "pkg:generic/sensor-protocol@1.8.0",
+      "supplier": {"name": "Example Maintainer"},
+      "licenses": [{"license": {"id": "Apache-2.0"}}],
+      "hashes": [{"alg": "SHA-256", "content": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb"}]
+    }
+  ],
+  "dependencies": [{"ref": "sensor-core", "dependsOn": ["sensor-protocol"]}]
+}

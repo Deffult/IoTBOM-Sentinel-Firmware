@@ -1,0 +1,13 @@
+{
+  "bomFormat": "CycloneDX",
+  "specVersion": "1.5",
+  "serialNumber": "urn:uuid:66666666-7777-8888-9999-000000000000",
+  "version": 1,
+  "metadata": {"timestamp": "2026-11-29T00:00:00Z"},
+  "components": [
+    {"type": "library", "bom-ref": "duplicate-ref", "name": "legacy-md5-crypto-utils", "version": "latest", "purl": "invalid-purl", "licenses": [], "hashes": [{"alg": "MD5", "content": "1234"}]},
+    {"type": "library", "bom-ref": "duplicate-ref", "name": "sensor-driver", "version": "1.0", "purl": "pkg:generic/sensor-driver@1.0", "licenses": [{"license": {"id": "MIT"}}]},
+    {"type": "library", "bom-ref": "old-dependency", "name": "legacy-md5-crypto-utils", "version": "latest", "purl": "invalid-purl", "licenses": []}
+  ],
+  "dependencies": [{"ref": "duplicate-ref", "dependsOn": ["not-in-inventory"]}]
+}

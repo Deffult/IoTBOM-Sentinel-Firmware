@@ -1,0 +1,204 @@
+{
+  "tool": "IoTBOM Sentinel",
+  "version": "0.2.0",
+  "file": "fixtures/sample-risky-cyclonedx.json",
+  "format": "cyclonedx",
+  "component_count": 3,
+  "findings": [
+    {
+      "rule_id": "BOM-010",
+      "severity": "ERROR",
+      "title": "Duplicate component reference",
+      "message": "Component reference identifier is not unique.",
+      "component": "sensor-driver",
+      "evidence": "duplicate-ref",
+      "recommendation": "Make component references unique."
+    },
+    {
+      "rule_id": "BOM-009",
+      "severity": "WARNING",
+      "title": "Dangling dependency target",
+      "message": "dependsOn target is not present in component inventory.",
+      "component": "duplicate-ref",
+      "evidence": "not-in-inventory",
+      "recommendation": "Add target component or remove stale edge."
+    },
+    {
+      "rule_id": "COMP-002",
+      "severity": "WARNING",
+      "title": "Version missing or non-specific",
+      "message": "Version should be pinned or explicitly justified.",
+      "component": "legacy-md5-crypto-utils",
+      "evidence": "latest",
+      "recommendation": "Provide a specific version or document why it cannot be pinned."
+    },
+    {
+      "rule_id": "COMP-002",
+      "severity": "WARNING",
+      "title": "Version missing or non-specific",
+      "message": "Version should be pinned or explicitly justified.",
+      "component": "legacy-md5-crypto-utils",
+      "evidence": "latest",
+      "recommendation": "Provide a specific version or document why it cannot be pinned."
+    },
+    {
+      "rule_id": "COMP-003",
+      "severity": "WARNING",
+      "title": "Duplicate name/version",
+      "message": "Same name and version occurs more than once.",
+      "component": "legacy-md5-crypto-utils",
+      "evidence": "latest",
+      "recommendation": "Review whether the duplicate represents a separate artifact."
+    },
+    {
+      "rule_id": "COMP-005",
+      "severity": "WARNING",
+      "title": "License not declared",
+      "message": "License field is missing, unknown, or NOASSERTION.",
+      "component": "legacy-md5-crypto-utils",
+      "evidence": "(missing)",
+      "recommendation": "Populate license evidence or explicitly document unknown status."
+    },
+    {
+      "rule_id": "COMP-005",
+      "severity": "WARNING",
+      "title": "License not declared",
+      "message": "License field is missing, unknown, or NOASSERTION.",
+      "component": "legacy-md5-crypto-utils",
+      "evidence": "(missing)",
+      "recommendation": "Populate license evidence or explicitly document unknown status."
+    },
+    {
+      "rule_id": "COMP-007",
+      "severity": "WARNING",
+      "title": "Package URL appears malformed",
+      "message": "Package URL does not match a basic purl shape.",
+      "component": "legacy-md5-crypto-utils",
+      "evidence": "invalid-purl",
+      "recommendation": "Correct purl using the package-url specification."
+    },
+    {
+      "rule_id": "COMP-007",
+      "severity": "WARNING",
+      "title": "Package URL appears malformed",
+      "message": "Package URL does not match a basic purl shape.",
+      "component": "legacy-md5-crypto-utils",
+      "evidence": "invalid-purl",
+      "recommendation": "Correct purl using the package-url specification."
+    },
+    {
+      "rule_id": "COMP-008",
+      "severity": "WARNING",
+      "title": "Duplicate package URL",
+      "message": "The same purl appears multiple times.",
+      "component": "legacy-md5-crypto-utils",
+      "evidence": "invalid-purl",
+      "recommendation": "Deduplicate or explain multiple BOM references."
+    },
+    {
+      "rule_id": "COMP-011",
+      "severity": "WARNING",
+      "title": "Checksum format invalid",
+      "message": "Checksum length/hex encoding does not match known algorithm.",
+      "component": "legacy-md5-crypto-utils",
+      "evidence": "MD5:1234",
+      "recommendation": "Regenerate checksum from trusted artifact."
+    },
+    {
+      "rule_id": "COMP-012",
+      "severity": "WARNING",
+      "title": "Legacy checksum algorithm",
+      "message": "MD5/SHA-1 are not recommended for integrity protection.",
+      "component": "legacy-md5-crypto-utils",
+      "evidence": "MD5",
+      "recommendation": "Prefer SHA-256 or stronger for artifact integrity."
+    },
+    {
+      "rule_id": "CRYPTO-002",
+      "severity": "WARNING",
+      "title": "Weak crypto keyword indicator",
+      "message": "Metadata contains a legacy algorithm keyword; this is heuristic only.",
+      "component": "legacy-md5-crypto-utils",
+      "evidence": "legacy-md5-crypto-utils latest  invalid-purl  ",
+      "recommendation": "Verify source/configuration and determine whether the algorithm is actually used."
+    },
+    {
+      "rule_id": "CRYPTO-002",
+      "severity": "WARNING",
+      "title": "Weak crypto keyword indicator",
+      "message": "Metadata contains a legacy algorithm keyword; this is heuristic only.",
+      "component": "legacy-md5-crypto-utils",
+      "evidence": "legacy-md5-crypto-utils latest  invalid-purl  ",
+      "recommendation": "Verify source/configuration and determine whether the algorithm is actually used."
+    },
+    {
+      "rule_id": "COMP-006",
+      "severity": "INFO",
+      "title": "Supplier absent",
+      "message": "Supplier metadata can support provenance review.",
+      "component": "legacy-md5-crypto-utils",
+      "evidence": "",
+      "recommendation": "Record supplier/author if known."
+    },
+    {
+      "rule_id": "COMP-006",
+      "severity": "INFO",
+      "title": "Supplier absent",
+      "message": "Supplier metadata can support provenance review.",
+      "component": "legacy-md5-crypto-utils",
+      "evidence": "",
+      "recommendation": "Record supplier/author if known."
+    },
+    {
+      "rule_id": "COMP-006",
+      "severity": "INFO",
+      "title": "Supplier absent",
+      "message": "Supplier metadata can support provenance review.",
+      "component": "sensor-driver",
+      "evidence": "",
+      "recommendation": "Record supplier/author if known."
+    },
+    {
+      "rule_id": "COMP-013",
+      "severity": "INFO",
+      "title": "Artifact checksum absent",
+      "message": "No checksum metadata is attached to this component record.",
+      "component": "legacy-md5-crypto-utils",
+      "evidence": "",
+      "recommendation": "Consider recording a checksum for a concrete distributable artifact when available."
+    },
+    {
+      "rule_id": "COMP-013",
+      "severity": "INFO",
+      "title": "Artifact checksum absent",
+      "message": "No checksum metadata is attached to this component record.",
+      "component": "sensor-driver",
+      "evidence": "",
+      "recommendation": "Consider recording a checksum for a concrete distributable artifact when available."
+    },
+    {
+      "rule_id": "CRYPTO-001",
+      "severity": "INFO",
+      "title": "Crypto-related component indicator",
+      "message": "Metadata suggests cryptographic functionality; inspect algorithm and configuration.",
+      "component": "legacy-md5-crypto-utils",
+      "evidence": "legacy-md5-crypto-utils latest  invalid-purl  ",
+      "recommendation": "Treat as inventory clue, not proof of algorithm use."
+    },
+    {
+      "rule_id": "CRYPTO-001",
+      "severity": "INFO",
+      "title": "Crypto-related component indicator",
+      "message": "Metadata suggests cryptographic functionality; inspect algorithm and configuration.",
+      "component": "legacy-md5-crypto-utils",
+      "evidence": "legacy-md5-crypto-utils latest  invalid-purl  ",
+      "recommendation": "Treat as inventory clue, not proof of algorithm use."
+    }
+  ],
+  "summary": {
+    "total": 21,
+    "ERROR": 1,
+    "WARNING": 13,
+    "INFO": 7
+  }
+}
